@@ -20,13 +20,13 @@ namespace POSInventorySystem
 
         private string SortExpression
         {
-            get { return ViewState["SalesSortExpression"] as string ?? "SaleDate"; }
+            get { return ViewState["SalesSortExpression"] as string ?? "SaleId"; }
             set { ViewState["SalesSortExpression"] = value; }
         }
 
         private string SortDirection
         {
-            get { return ViewState["SalesSortDirection"] as string ?? "DESC"; }
+            get { return ViewState["SalesSortDirection"] as string ?? "ASC"; }
             set { ViewState["SalesSortDirection"] = value; }
         }
 

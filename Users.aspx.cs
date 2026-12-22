@@ -241,7 +241,7 @@ namespace POSInventorySystem
         {
             using (var connection = new SqlConnection(ConnectionString))
             using (var adapter = new SqlDataAdapter(
-                "SELECT UserId, FullName, Username, Email, Role, IsActive, CreatedAt FROM dbo.Users ORDER BY FullName", connection))
+                "SELECT UserId, FullName, Username, Email, Role, IsActive, CreatedAt FROM dbo.Users ORDER BY UserId", connection))
             {
                 var users = new DataTable();
                 adapter.Fill(users);

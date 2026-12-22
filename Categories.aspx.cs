@@ -176,7 +176,7 @@ namespace POSInventorySystem
             const string sql =
                 "SELECT c.CategoryId, c.Name, c.Description, c.IsActive, c.CreatedAt, " +
                 "(SELECT COUNT(*) FROM dbo.Products p WHERE p.CategoryId = c.CategoryId) AS ProductCount " +
-                "FROM dbo.Categories c ORDER BY c.Name";
+                "FROM dbo.Categories c ORDER BY c.CategoryId";
 
             using (var connection = new SqlConnection(ConnectionString))
             using (var adapter = new SqlDataAdapter(sql, connection))
