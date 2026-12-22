@@ -12,7 +12,7 @@ namespace POSInventorySystem
     {
         private string SortExpression
         {
-            get { return ViewState["InventorySort"] as string ?? "Name"; }
+            get { return ViewState["InventorySort"] as string ?? "ProductId"; }
             set { ViewState["InventorySort"] = value; }
         }
 

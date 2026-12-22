@@ -31,7 +31,7 @@ The system helps a small retail business manage its product catalogue, current s
 - Add, edit, search, filter, activate, and deactivate products; inactive products are retained for historical records.
 - Create and manage categories; deletion is blocked while products reference a category.
 - Adjust stock with a reason and a recorded user, date, and before/after quantity.
-- Search for products, maintain a session-based cart, calculate discount, 16% tax, payment, and change, and complete a sale.
+- Search for products, maintain a session-based cart, calculate discount, 16% tax, payment, and change, and complete a sale. Product, category, user, sales, and cart tables default to ascending ID order.
 - Save each sale, its items, and stock deductions in one database transaction.
 - View dashboard totals, seven-day sales, recent sales, filtered and sortable sales history, download filtered reports as CSV, inspect sale details, and print receipts.
 - Create accounts through administrator setup or the Admin-only user-management page; this is not public self-registration.
@@ -172,73 +172,11 @@ The ERD below was checked against the project's LocalDB schema. The foreign keys
 
 ### Entity Relationship Diagram
 
-```mermaid
-%%{init: {"theme": "neutral", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "secondaryColor": "#ffffff", "secondaryTextColor": "#000000", "secondaryBorderColor": "#000000", "tertiaryColor": "#ffffff", "tertiaryTextColor": "#000000", "tertiaryBorderColor": "#000000", "lineColor": "#000000", "textColor": "#000000", "mainBkg": "#ffffff", "nodeBkg": "#ffffff", "nodeBorder": "#000000", "nodeTextColor": "#000000", "clusterBkg": "#ffffff", "clusterBorder": "#000000", "edgeLabelBackground": "#ffffff", "titleColor": "#000000"}}}%%
-erDiagram
-    CATEGORIES ||--o{ PRODUCTS : classifies
-    USERS ||--o{ SALES : processes
-    SALES ||--o{ SALE_ITEMS : contains
-    PRODUCTS ||--o{ SALE_ITEMS : appears_in
-    PRODUCTS ||--o{ STOCK_MOVEMENTS : tracks
-    USERS ||--o{ STOCK_MOVEMENTS : records
+The diagram below is a fixed-layout rendering of the inspected LocalDB schema. Its table positions and straight, right-angle connectors are explicit, so relationship lines do not cross. A single bar marks the `1` side and the crow's-foot marks the `0..many` side.
 
-    CATEGORIES {
-        int CategoryId PK
-        varchar Name
-        varchar Description
-        bit IsActive
-        datetime CreatedAt
-    }
-    PRODUCTS {
-        int ProductId PK
-        int CategoryId FK
-        varchar SKU
-        varchar Name
-        varchar Description
-        decimal UnitPrice
-        int QuantityInStock
-        bit IsActive
-        datetime CreatedAt
-        datetime UpdatedAt
-    }
-    USERS {
-        int UserId PK
-        varchar FullName
-        varchar Username
-        varchar Email
-        text Password
-        varchar Role
-        bit IsActive
-        datetime CreatedAt
-    }
-    SALES {
-        int SaleId PK
-        int UserId FK
-        datetime SaleDate
-        decimal TotalAmount
-        varchar PaymentMethod
-        decimal AmountPaid
-        decimal ChangeDue
-    }
-    SALE_ITEMS {
-        int SaleItemId PK
-        int SaleId FK
-        int ProductId FK
-        int Quantity
-        decimal UnitPrice
-        decimal Total
-    }
-    STOCK_MOVEMENTS {
-        int StockMovementId PK
-        int ProductId FK
-        int UserId FK
-        int QuantityChange
-        int OldQuantity
-        int NewQuantity
-        varchar Reason
-        datetime AdjustedAt
-    }
-```
+![POS Inventory database ERD with orthogonal, non-crossing relationship lines](Database/POSInventory-ERD.svg)
+
+[Open the ERD image directly](Database/POSInventory-ERD.svg).
 
 ### Relationship Summary
 

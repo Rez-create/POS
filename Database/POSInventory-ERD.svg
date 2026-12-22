@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="960" viewBox="0 0 1480 960" role="img" aria-labelledby="title description">
+  <title id="title">POS Inventory database entity relationship diagram</title>
+  <desc id="description">Six database tables arranged in two rows, connected with straight right-angle lines showing their foreign-key relationships and cardinalities.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .table { fill: #ffffff; stroke: #334155; stroke-width: 2; }
+      .header { fill: #e8eef6; }
+      .title { font-size: 19px; font-weight: bold; }
+      .column { font-size: 15px; }
+      .key { font-size: 12px; font-weight: bold; fill: #334155; }
+      .relation { fill: none; stroke: #263b55; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+      .legend { font-size: 14px; fill: #475569; }
+    </style>
+    <marker id="crowfoot" markerWidth="10" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L8,6 L1,11 M1,6 L8,6" fill="none" stroke="#263b55" stroke-width="1.5" />
+    </marker>
+    <marker id="one" markerWidth="8" markerHeight="12" refX="1" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,1 V11 M6,1 V11" fill="none" stroke="#263b55" stroke-width="1.5" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1480" height="960" fill="#ffffff" />
+  <text x="40" y="42" font-size="27" font-weight="bold">POS Inventory — Database ERD</text>
+  <text x="40" y="70" class="legend">Solid right-angle connectors show the database foreign keys. PK = primary key; FK = foreign key; 1 to 0..* = one parent may have zero or many child records.</text>
+
+  <!-- Relationship paths are drawn behind the tables and routed through separate lanes. -->
+  <g class="relation">
+    <path d="M330 208 H390" marker-start="url(#one)" marker-end="url(#crowfoot)" />
+    <path d="M700 194 H730 V470 H900 V520" marker-start="url(#one)" marker-end="url(#crowfoot)" />
+    <path d="M1090 614 H1055" marker-start="url(#one)" marker-end="url(#crowfoot)" />
+    <path d="M1240 400 V520" marker-start="url(#one)" marker-end="url(#crowfoot)" />
+    <path d="M550 450 V520" marker-start="url(#one)" marker-end="url(#crowfoot)" />
+    <path d="M1440 250 H1460 V880 H550 V845" marker-start="url(#one)" marker-end="url(#crowfoot)" />
+  </g>
+
+  <!-- Categories -->
+  <g>
+    <rect class="table" x="40" y="100" width="290" height="216" rx="3" />
+    <path class="header" d="M43 100 H327 Q330 100 330 103 V140 H40 V103 Q40 100 43 100 Z" />
+    <path d="M40 140 H330" stroke="#334155" stroke-width="1.5" />
+    <text class="title" x="56" y="127">Categories</text>
+    <text class="key" x="56" y="165">PK</text><text class="column" x="95" y="165">CategoryId : int</text>
+    <text class="column" x="95" y="194">Name : varchar</text>
+    <text class="column" x="95" y="223">Description : varchar</text>
+    <text class="column" x="95" y="252">IsActive : bit</text>
+    <text class="column" x="95" y="281">CreatedAt : datetime</text>
+  </g>
+
+  <!-- Products -->
+  <g>
+    <rect class="table" x="390" y="100" width="310" height="350" rx="3" />
+    <path class="header" d="M393 100 H697 Q700 100 700 103 V140 H390 V103 Q390 100 393 100 Z" />
+    <path d="M390 140 H700" stroke="#334155" stroke-width="1.5" />
+    <text class="title" x="406" y="127">Products</text>
+    <text class="key" x="406" y="165">PK</text><text class="column" x="445" y="165">ProductId : int</text>
+    <text class="key" x="406" y="194">FK</text><text class="column" x="445" y="194">CategoryId : int</text>
+    <text class="column" x="445" y="223">SKU : varchar</text>
+    <text class="column" x="445" y="252">Name : varchar</text>
+    <text class="column" x="445" y="281">Description : varchar</text>
+    <text class="column" x="445" y="310">UnitPrice : decimal</text>
+    <text class="column" x="445" y="339">QuantityInStock : int</text>
+    <text class="column" x="445" y="368">IsActive : bit</text>
+    <text class="column" x="445" y="397">CreatedAt : datetime</text>
+    <text class="column" x="445" y="426">UpdatedAt : datetime</text>
+  </g>
+
+  <!-- Users -->
+  <g>
+    <rect class="table" x="1090" y="100" width="350" height="300" rx="3" />
+    <path class="header" d="M1093 100 H1437 Q1440 100 1440 103 V140 H1090 V103 Q1090 100 1093 100 Z" />
+    <path d="M1090 140 H1440" stroke="#334155" stroke-width="1.5" />
+    <text class="title" x="1106" y="127">Users</text>
+    <text class="key" x="1106" y="165">PK</text><text class="column" x="1145" y="165">UserId : int</text>
+    <text class="column" x="1145" y="194">FullName : varchar</text>
+    <text class="column" x="1145" y="223">Username : varchar</text>
+    <text class="column" x="1145" y="252">Email : varchar</text>
+    <text class="column" x="1145" y="281">Password : text (password hash)</text>
+    <text class="column" x="1145" y="310">Role : varchar</text>
+    <text class="column" x="1145" y="339">IsActive : bit</text>
+    <text class="column" x="1145" y="368">CreatedAt : datetime</text>
+  </g>
+
+  <!-- Stock movements -->
+  <g>
+    <rect class="table" x="390" y="520" width="310" height="325" rx="3" />
+    <path class="header" d="M393 520 H697 Q700 520 700 523 V560 H390 V523 Q390 520 393 520 Z" />
+    <path d="M390 560 H700" stroke="#334155" stroke-width="1.5" />
+    <text class="title" x="406" y="547">StockMovements</text>
+    <text class="key" x="406" y="585">PK</text><text class="column" x="445" y="585">StockMovementId : int</text>
+    <text class="key" x="406" y="614">FK</text><text class="column" x="445" y="614">ProductId : int</text>
+    <text class="key" x="406" y="643">FK</text><text class="column" x="445" y="643">UserId : int</text>
+    <text class="column" x="445" y="672">QuantityChange : int</text>
+    <text class="column" x="445" y="701">OldQuantity : int</text>
+    <text class="column" x="445" y="730">NewQuantity : int</text>
+    <text class="column" x="445" y="759">Reason : varchar</text>
+    <text class="column" x="445" y="788">AdjustedAt : datetime</text>
+  </g>
+
+  <!-- Sale items -->
+  <g>
+    <rect class="table" x="745" y="520" width="310" height="230" rx="3" />
+    <path class="header" d="M748 520 H1052 Q1055 520 1055 523 V560 H745 V523 Q745 520 748 520 Z" />
+    <path d="M745 560 H1055" stroke="#334155" stroke-width="1.5" />
+    <text class="title" x="761" y="547">SaleItems</text>
+    <text class="key" x="761" y="585">PK</text><text class="column" x="800" y="585">SaleItemId : int</text>
+    <text class="key" x="761" y="614">FK</text><text class="column" x="800" y="614">SaleId : int</text>
+    <text class="key" x="761" y="643">FK</text><text class="column" x="800" y="643">ProductId : int</text>
+    <text class="column" x="800" y="672">Quantity : int</text>
+    <text class="column" x="800" y="701">UnitPrice : decimal</text>
+    <text class="column" x="800" y="730">Total : decimal</text>
+  </g>
+
+  <!-- Sales -->
+  <g>
+    <rect class="table" x="1090" y="520" width="350" height="260" rx="3" />
+    <path class="header" d="M1093 520 H1437 Q1440 520 1440 523 V560 H1090 V523 Q1090 520 1093 520 Z" />
+    <path d="M1090 560 H1440" stroke="#334155" stroke-width="1.5" />
+    <text class="title" x="1106" y="547">Sales</text>
+    <text class="key" x="1106" y="585">PK</text><text class="column" x="1145" y="585">SaleId : int</text>
+    <text class="key" x="1106" y="614">FK</text><text class="column" x="1145" y="614">UserId : int</text>
+    <text class="column" x="1145" y="643">SaleDate : datetime</text>
+    <text class="column" x="1145" y="672">TotalAmount : decimal</text>
+    <text class="column" x="1145" y="701">PaymentMethod : varchar</text>
+    <text class="column" x="1145" y="730">AmountPaid : decimal</text>
+    <text class="column" x="1145" y="759">ChangeDue : decimal</text>
+  </g>
+
+  <text class="legend" x="40" y="930">Database tables and foreign keys: Categories, Products, Users, Sales, SaleItems, StockMovements.</text>
+</svg>

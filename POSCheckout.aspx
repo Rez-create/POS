@@ -28,7 +28,7 @@
     </asp:GridView>
 
     <h3>2. Cart</h3>
-    <asp:GridView ID="gvCart" runat="server" AutoGenerateColumns="False"
+    <asp:GridView ID="gvCart" runat="server" AutoGenerateColumns="False" DataKeyNames="ProductId"
         OnRowCommand="gvCart_RowCommand" CellPadding="6" BackColor="White"
         EmptyDataText="The cart is empty.">
         <HeaderStyle BackColor="#1F2937" ForeColor="White" />

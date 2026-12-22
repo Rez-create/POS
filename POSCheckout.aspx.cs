@@ -60,7 +60,7 @@ namespace POSInventorySystem
             {
                 SqlDataAdapter da = new SqlDataAdapter(
                     "select ProductId, SKU, Name, UnitPrice, QuantityInStock from Products " +
-                    "where IsActive = 1 and QuantityInStock > 0 and (Name like @t or SKU like @t) order by Name", con);
+                    "where IsActive = 1 and QuantityInStock > 0 and (Name like @t or SKU like @t) order by ProductId", con);
                 da.SelectCommand.Parameters.AddWithValue("@t", "%" + term + "%");
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -119,8 +119,11 @@ namespace POSInventorySystem
         protected void gvCart_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             int row = Convert.ToInt32(e.CommandArgument);
-            DataRow r = Cart.Rows[row];
-            int id = Convert.ToInt32(r["ProductId"]);
+            int id = Convert.ToInt32(gvCart.DataKeys[row].Value);
+            DataRow[] matchingRows = Cart.Select("ProductId = " + id);
+            if (matchingRows.Length == 0) return;
+
+            DataRow r = matchingRows[0];
             int qty = Convert.ToInt32(r["Quantity"]);
 
             if (e.CommandName == "Remove")
@@ -161,7 +164,9 @@ namespace POSInventorySystem
 
         void BindCart()
         {
-            gvCart.DataSource = Cart;
+            DataView cartView = Cart.DefaultView;
+            cartView.Sort = "ProductId ASC";
+            gvCart.DataSource = cartView;
             gvCart.DataBind();
 
             // Discount is capped at the subtotal; tax is charged on the remainder and rounded to cents.
